@@ -39,6 +39,7 @@ https://docs.djangoproject.com/en/dev/ref/contrib/gis/install/#ubuntudebian
 	cp conf/general.yml-example conf/general.yml
 	vi conf/general.yml
 		(edit db host, user and password)
+		IMPORTANT: Comment AREA_SRID, incredibly is uncommented!
 	python setup.py install
 	pip install virtualenv
 	virtualenv .venv
@@ -60,6 +61,7 @@ python manage.py migrate		###Create the database schema
 sudo apt-get install libapache2-mod-wsgi
 
 Create generation in admin
+
 python manage.py mapit_import --country_code UY --generation_id 10 --area_type_code CIU --parent_area 143 --name_type_code gadm --commit ./
 python manage.py mapit_import --country_code UY --generation_id 10 --area_type_code BAR --parent_area 255 --name_type_code gadm --commit ./
 
